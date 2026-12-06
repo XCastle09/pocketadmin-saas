@@ -50,19 +50,25 @@ You can now execute any endpoint (POST /room-types, POST /bookings, etc.) as tha
 
 ### Option 2: Using cURL (Terminal)
 To make requests from the command line, pass the token in the Authorization header.
+
 Example: Create a Room Type as Hotel A
       ```bash
       curl -X POST http://localhost:8000/room-types \
            -H "Authorization: Bearer token_a" \
            -H "Content-Type: application/json" \
            -d '{"name": "Standard", "price": 100}'
+           
 Example: Send a Reminder as Hotel B
       ```bash
       curl -X POST http://localhost:8000/bookings/2/send-reminder \
             -H "Authorization: Bearer token_b"
 
 ## Project Structure
+
 app/main.py – Core application logic, database models, and API endpoints.
+
 Dockerfile – Instructions for building the Docker image.
+
 requirements.txt – Python dependencies.
+
 README.md – This file.
