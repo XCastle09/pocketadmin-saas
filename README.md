@@ -52,6 +52,7 @@ You can now execute any endpoint (POST /room-types, POST /bookings, etc.) as tha
 To make requests from the command line, pass the token in the Authorization header.
 
 Example: Create a Room Type as Hotel A
+
       ```bash
       curl -X POST http://localhost:8000/room-types \
            -H "Authorization: Bearer token_a" \
@@ -59,6 +60,7 @@ Example: Create a Room Type as Hotel A
            -d '{"name": "Standard", "price": 100}'
            
 Example: Send a Reminder as Hotel B
+
       ```bash
       curl -X POST http://localhost:8000/bookings/2/send-reminder \
             -H "Authorization: Bearer token_b"
