@@ -35,10 +35,12 @@ The database is automatically initialized when the container starts for the firs
 ## Test Credentials
 The server derives the tenant identity strictly from the verified API token provided in the request header. Use the following credentials for testing:
 
-Organization	Plan	API Token	Reminder Quota
-Hotel A	Basic	token_a	50
-Hotel B	Pro	token_b	2000
-How to Make Requests as Each Tenant
+| Organization | Plan | API Token | Reminder Quota |
+| :--- | :--- | :--- | :--- |
+| **Hotel A** | Basic | `token_a` | 50 |
+| **Hotel B** | Pro | `token_b` | 2000 |
+
+## How to Make Requests as Each Tenant
 
 ### Option 1: Using Swagger UI (Recommended)
 Open http://localhost:8000/docs in your browser.
