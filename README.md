@@ -53,7 +53,6 @@ To make requests from the command line, pass the token in the Authorization head
 
 Example: Create a Room Type as Hotel A
 
-      ```bash
       curl -X POST http://localhost:8000/room-types \
            -H "Authorization: Bearer token_a" \
            -H "Content-Type: application/json" \
@@ -61,7 +60,6 @@ Example: Create a Room Type as Hotel A
            
 Example: Send a Reminder as Hotel B
 
-      ```bash
       curl -X POST http://localhost:8000/bookings/2/send-reminder \
             -H "Authorization: Bearer token_b"
 
