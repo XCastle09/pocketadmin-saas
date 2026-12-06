@@ -29,6 +29,7 @@ A multi-tenant SaaS application for small hotels and guest houses. The service a
 The database is automatically initialized when the container starts for the first time. There is no need to run manual scripts. The application creates an SQLite database (pocketadmin.db) and pre-populates it with two test tenants:
 * Hotel A
 * Hotel B
+
 (Note: If you stop and remove the container using docker rm -f pocketadmin_app and run it again, the database will reset to its initial state with fresh test data).
 
 ## Test Credentials
