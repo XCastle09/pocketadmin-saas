@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from typing import List, Optional
 
 # --- Database Setup ---
-DATABASE_URL = "sqlite:///./pocketadmin.db"
+DATABASE_URL = "sqlite:////app/data/pocketadmin.db"
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
