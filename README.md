@@ -75,3 +75,44 @@ Dockerfile – Instructions for building the Docker image.
 requirements.txt – Python dependencies.
 
 README.md – This file.
+
+# Practical Works 7-8 (Data Backup and Recovery)
+
+This section describes how to run the application with persistent storage and perform backup/recovery operations.
+
+1. Run with Persistent Storage
+To ensure the SQLite database survives container deletion, use a Docker Volume mapped to the /app/data directory.
+
+bash
+docker build -t pocketadmin .
+docker volume create pocketadmin_data
+docker run -d -p 8000:8000 -v pocketadmin_data:/app/data --name pocketadmin_app pocketadmin
+
+2. Backup Instructions
+A reproducible backup script is located in the scripts/backup.sh file. You can also run the command manually to copy the database to a secure folder on the host machine:
+
+bash
+mkdir -p ~/pocketadmin/backups
+docker cp pocketadmin_app:/app/data/pocketadmin.db ~/pocketadmin/backups/backup_$(date +%Y%m%d_%H%M%S).db
+
+3. Simulate Failure (Data Loss)
+To simulate a catastrophic failure, delete the container and the working volume:
+
+bash
+docker rm -f pocketadmin_app
+docker volume rm pocketadmin_data
+
+4. Recovery Instructions
+Create a new, empty volume and start the application:
+
+bash
+docker volume create pocketadmin_data_new
+docker run -d -p 8000:8000 -v pocketadmin_data_new:/app/data --name pocketadmin_app pocketadmin
+
+Restore the database by copying the backup file into the new container and restarting it:
+
+bash
+docker cp ~/pocketadmin/backups/backup_1.db pocketadmin_app:/app/data/pocketadmin.db
+docker restart pocketadmin_app
+
+Verify via API that the original records are restored and the application accepts new data.
